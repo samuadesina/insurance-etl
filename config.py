@@ -34,7 +34,7 @@ DB_URL = os.getenv("DB_URL", "")
 
 try:
     from sqlalchemy import create_engine
-    engine = create_engine(DB_URL, pool_pre_ping=True)
+    engine = create_engine(DB_URL, pool_pre_ping=True) if DB_URL else None
 except Exception as _e:
     engine = None
 

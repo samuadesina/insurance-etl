@@ -39,11 +39,13 @@ def main() -> None:
     logger.info("  STEP 1 — EXTRACTING DATA FROM SUPABASE")
     logger.info("=" * 55)
 
-    with open("sql/extracted_raw_data.sql", "r") as f:
-        query = f.read()
-
-    df = run_query(DB_URL, query)
-    save_to_csv(df, "data/raw/raw-data.csv")
+    if DB_URL:
+        with open("sql/extracted_raw_data.sql", "r") as f:
+            query = f.read()
+        df = run_query(DB_URL, query)
+        save_to_csv(df, "data/raw/raw-data.csv")
+    else:
+        logger.info("DB_URL not set — using existing data/raw/raw-data.csv")
 
     # ── STEP 2: ETL PIPELINE ─────────────────────────────────────
     # Validate, transform, load and report
